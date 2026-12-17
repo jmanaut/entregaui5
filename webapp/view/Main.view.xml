@@ -1,0 +1,144 @@
+<mvc:View controllerName="com.empresa.entregaui5.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}" class="entregaPagina">
+        <content>
+            <VBox id="contenedor" class="sapUiMediumMargin entregaTarjeta" width="auto">
+
+                <!-- Etiqueta asociada al campo de entrada (accesibilidad) -->
+                <Label id="lblTexto" text="{i18n>lblTexto}" labelFor="inputTexto" />
+
+                <!-- Campo de entrada de texto.
+                     submit: al pulsar Enter se ejecuta la misma acción que el botón.
+                     liveChange: limpia el estado de error mientras el usuario escribe. -->
+                <Input id="inputTexto"
+                    placeholder="{i18n>phTexto}"
+                    width="20rem"
+                    submit=".onMostrarMensaje"
+                    liveChange=".onCambioTexto" />
+
+                <!-- Botón de acción: muestra el texto introducido -->
+                <Button id="btnMostrar"
+                text="{i18n>btnMostrar}"
+                type="Emphasized"
+                icon="sap-icon://message-popup"
+                class="sapUiSmallMarginTop entregaBoton"
+                press=".onMostrarMensaje" />
+
+            </VBox>
+                        <!-- Tabla vinculada al modelo JSON "productos" (fichero local model/productos.json) -->
+            <Table id="tablaProductos"
+                items="{productos>/Productos}"
+                class="sapUiResponsiveMargin entregaTabla"
+                width="auto">
+                <headerToolbar>
+                    <OverflowToolbar id="barraTabla">
+                        <Title id="tituloTabla" text="{i18n>tablaTitulo}" level="H2" />
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column id="colId" width="6rem">
+                        <Text id="txtColId" text="{i18n>colId}" />
+                    </Column>
+                    <Column id="colProducto">
+                        <Text id="txtColProducto" text="{i18n>colProducto}" />
+                    </Column>
+                    <Column id="colCategoria" minScreenWidth="Tablet" demandPopin="true">
+                        <Text id="txtColCategoria" text="{i18n>colCategoria}" />
+                    </Column>
+                    <Column id="colCantidad" hAlign="End">
+                        <Text id="txtColCantidad" text="{i18n>colCantidad}" />
+                    </Column>
+                    <Column id="colPrecio" hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+                        <Text id="txtColPrecio" text="{i18n>colPrecio}" />
+                    </Column>
+                </columns>
+                <items>
+                    <!-- Plantilla de fila: se repite por cada elemento del array Productos -->
+                        <ColumnListItem id="filaProducto" type="Navigation" press=".onVerDetalle">
+                                                <cells>
+                            <Text id="celdaId" text="{productos>ID}" />
+                            <Text id="celdaNombre" text="{productos>Nombre}" />
+                            <Text id="celdaCategoria" text="{productos>Categoria}" />
+                            <!-- El formatter decide el color (state) según la cantidad -->
+                            <ObjectNumber id="celdaCantidad"
+                                number="{productos>Cantidad}"
+                                unit="{i18n>unidades}"
+                                state="{
+                                    path: 'productos>Cantidad',
+                                    formatter: '.formatter.estadoCantidad'
+                                }" />
+                            <ObjectNumber id="celdaPrecio"
+                                number="{
+                                    path: 'productos>Precio',
+                                    type: 'sap.ui.model.type.Float',
+                                    formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }
+                                }"
+                                unit="EUR" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+                        <!-- Tabla 2: datos remotos del servicio OData público Northwind.
+                 Modelo "northwind" (ODataModel V2) declarado en el manifest.json;
+                 en BTP las peticiones pasan por el App Router y la Destination Northwind_OData_V2. -->
+            <Table id="tablaNorthwind"
+                items="{
+                    path: 'northwind>/Products',
+                    sorter: { path: 'ProductID' }
+                }"
+                growing="true"
+                growingThreshold="10"
+                noDataText="{i18n>northwindSinDatos}"
+                class="sapUiResponsiveMargin entregaTabla"
+                width="auto">
+                <headerToolbar>
+                    <OverflowToolbar id="barraNorthwind">
+                        <Title id="tituloNorthwind" text="{i18n>northwindTitulo}" level="H2" />
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column id="colNwId" width="6rem">
+                        <Text id="txtColNwId" text="{i18n>colId}" />
+                    </Column>
+                    <Column id="colNwProducto">
+                        <Text id="txtColNwProducto" text="{i18n>colProducto}" />
+                    </Column>
+                    <Column id="colNwFormato" minScreenWidth="Tablet" demandPopin="true">
+                        <Text id="txtColNwFormato" text="{i18n>colFormato}" />
+                    </Column>
+                    <Column id="colNwStock" hAlign="End">
+                        <Text id="txtColNwStock" text="{i18n>colCantidad}" />
+                    </Column>
+                    <Column id="colNwPrecio" hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+                        <Text id="txtColNwPrecio" text="{i18n>colPrecio}" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem id="filaNorthwind">
+                        <cells>
+                            <Text id="celdaNwId" text="{northwind>ProductID}" />
+                            <Text id="celdaNwNombre" text="{northwind>ProductName}" />
+                            <Text id="celdaNwFormato" text="{northwind>QuantityPerUnit}" />
+                            <!-- Se reutiliza el mismo formatter de colores sobre el stock de Northwind -->
+                            <ObjectNumber id="celdaNwStock"
+                                number="{northwind>UnitsInStock}"
+                                unit="{i18n>unidades}"
+                                state="{
+                                    path: 'northwind>UnitsInStock',
+                                    formatter: '.formatter.estadoCantidad'
+                                }" />
+                            <ObjectNumber id="celdaNwPrecio"
+                                number="{
+                                    path: 'northwind>UnitPrice',
+                                    type: 'sap.ui.model.odata.type.Decimal',
+                                    formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }
+                                }"
+                                unit="USD" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

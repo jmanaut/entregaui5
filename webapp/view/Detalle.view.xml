@@ -1,0 +1,40 @@
+<mvc:View controllerName="com.empresa.entregaui5.controller.Detalle"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <!-- showNavButton muestra la flecha "atrás" en la cabecera -->
+    <Page id="paginaDetalle"
+        title="{i18n>detalleTitulo}"
+        showNavButton="true"
+        navButtonPress=".onVolver"
+        class="entregaPagina">
+        <content>
+            <!-- Los bindings son relativos: la vista se enlaza al producto
+                 seleccionado desde el controlador (bindElement) -->
+            <ObjectHeader id="cabeceraProducto"
+                title="{productos>Nombre}"
+                number="{
+                    path: 'productos>Precio',
+                    type: 'sap.ui.model.type.Float',
+                    formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }
+                }"
+                numberUnit="EUR"
+                responsive="true"
+                class="sapUiResponsiveMargin entregaDetalle">
+                <attributes>
+                    <ObjectAttribute id="atrId" title="{i18n>colId}" text="{productos>ID}" />
+                    <ObjectAttribute id="atrCategoria" title="{i18n>colCategoria}" text="{productos>Categoria}" />
+                </attributes>
+                <statuses>
+                    <!-- Se reutiliza el mismo formatter de la tabla para el color del stock -->
+                    <ObjectStatus id="estadoStock"
+                        title="{i18n>lblStock}"
+                        text="{productos>Cantidad} {i18n>unidades}"
+                        state="{
+                            path: 'productos>Cantidad',
+                            formatter: '.formatter.estadoCantidad'
+                        }" />
+                </statuses>
+            </ObjectHeader>
+        </content>
+    </Page>
+</mvc:View>

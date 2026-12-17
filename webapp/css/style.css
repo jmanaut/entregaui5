@@ -1,0 +1,62 @@
+/* Enter your custom styles here */
+/* =========================================================================
+   Estilos personalizados de la app entregaui5
+   Las clases llevan el prefijo "entrega" para no alterar los estilos
+   globales de Fiori. Se aplican desde la vista con la propiedad class.
+   ========================================================================= */
+
+/* --- Color de fondo de la página (zona de contenido bajo la cabecera) --- */
+.entregaPagina .sapMPageEnableScrolling {
+    background-color: #e8f1fb;
+}
+
+/* --- Tarjeta blanca que agrupa el Label, el Input y el Botón --- */
+.entregaTarjeta {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    max-width: 26rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* --- Botón personalizado: verde, redondeado y con texto en negrita --- */
+.entregaBoton.sapMBtn .sapMBtnInner {
+    background-color: #107e3e;
+    border-color: #107e3e;
+    border-radius: 1.5rem;
+}
+
+.entregaBoton.sapMBtn .sapMBtnInner .sapMBtnContent,
+.entregaBoton.sapMBtn .sapMBtnInner .sapMBtnIcon {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Estado al pasar el ratón por encima.
+   !important es necesario: el tema Horizon define el hover con un selector más específico */
+.entregaBoton.sapMBtn:hover .sapMBtnInner {
+    background-color: #0d6a33 !important;
+    border-color: #0d6a33 !important;
+}
+
+/* Estado al hacer clic */
+.entregaBoton.sapMBtn:active .sapMBtnInner,
+.entregaBoton.sapMBtn .sapMBtnInner.sapMBtnActive {
+    background-color: #0a5428 !important;
+    border-color: #0a5428 !important;
+}
+
+/* --- Tabla de productos: esquinas redondeadas y sombra, como la tarjeta --- */
+.entregaTabla {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* --- Cabecera del detalle de producto: mismo estilo de tarjeta, algo más ancha --- */
+.entregaDetalle {
+    max-width: 40rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}

@@ -1,0 +1,12 @@
+{
+  "Productos": [
+    { "ID": "P001", "Nombre": "Detergente líquido 2 L",      "Categoria": "Lavado de ropa", "Cantidad": 120, "Precio": 6.95 },
+    { "ID": "P002", "Nombre": "Suavizante concentrado 1 L",  "Categoria": "Lavado de ropa", "Cantidad": 45,  "Precio": 3.40 },
+    { "ID": "P003", "Nombre": "Lavavajillas a mano 750 ml",  "Categoria": "Cocina",         "Cantidad": 8,   "Precio": 2.15 },
+    { "ID": "P004", "Nombre": "Pastillas lavavajillas x30",  "Categoria": "Cocina",         "Cantidad": 75,  "Precio": 7.80 },
+    { "ID": "P005", "Nombre": "Limpiador multiusos 1 L",     "Categoria": "Hogar",          "Cantidad": 0,   "Precio": 1.95 },
+    { "ID": "P006", "Nombre": "Lejía con detergente 2 L",    "Categoria": "Hogar",          "Cantidad": 32,  "Precio": 1.60 },
+    { "ID": "P007", "Nombre": "Gel de baño 900 ml",          "Categoria": "Higiene",        "Cantidad": 260, "Precio": 3.25 },
+    { "ID": "P008", "Nombre": "Jabón de manos 500 ml",       "Categoria": "Higiene",        "Cantidad": 15,  "Precio": 1.45 }
+  ]
+}
